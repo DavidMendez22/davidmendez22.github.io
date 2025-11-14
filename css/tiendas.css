@@ -1,0 +1,111 @@
+/* ==================================== */
+/* ESTILOS DE LA PÁGINA DE TIENDA INDIVIDUAL */
+/* ==================================== */
+
+/* Encabezado de la tienda (un poco diferente al page-hero-title genérico) */
+.store-header {
+    background-color: #333; /* Fondo oscuro elegante */
+    color: white;
+    padding: 60px 20px;
+}
+.store-header h1 {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #e0b445; /* Color de acento para el nombre de la tienda */
+}
+.store-header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* Galería de Imágenes (CSS Grid) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    grid-template-rows: auto;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+}
+
+/* Ítem grande para la imagen de la tienda interior */
+.large-item {
+    grid-column: span 1; /* Ocupa 1 columna en escritorio */
+    height: 300px; 
+}
+
+.store-description {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-top: 40px;
+    padding: 0 5%;
+}
+
+/* Detalles de la Tienda (Horarios, Contacto, Ubicación) */
+.details-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.detail-card {
+    flex: 1 1 250px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-left: 4px solid #e0b445; /* Línea dorada */
+    border-radius: 5px;
+    text-align: left;
+}
+
+.detail-card i {
+    font-size: 2em;
+    color: #e0b445;
+    margin-bottom: 10px;
+}
+
+.detail-card h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+/* Responsividad para la Galería */
+@media (max-width: 992px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+    }
+    .large-item {
+        grid-column: span 2; /* Ocupa todo el ancho en tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* 1 columna en móviles */
+    }
+    .large-item {
+        grid-column: span 1;
+    }
+    .details-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .detail-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
